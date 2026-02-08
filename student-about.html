@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - Campus Nav</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    background: #f4f6f9;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #1e3c72;
+    color: white;
+    padding: 20px;
+    height: 100vh;
+     position: fixed;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sidebar a:hover {
+    background: #2a5298;
+}
+
+.sidebar a.active{
+    background:blue;
+}
+
+/* Main Content */
+.main {
+    flex: 1;
+    padding: 30px;
+     margin-left:240px;
+    width:calc(100% - 240px);
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2 id="roleTitle">Campus Nav</h2>
+    <a href="student-index.html">Dashboard</a>
+    <a href="student-about.html" class="active">About</a>
+    <a href="student-navigation.html">Navigation</a>
+    <a href="student-booking.html">Booking</a>
+    <a href="student-budget.html">Budget</a>
+    <a href="student status.html">Status</a>
+    <a href="logout">Logout</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+    <h1>About Campus Nav</h1>
+
+    <div class="card">
+        <h3>🎓 Project Overview</h3>
+        <p>
+            Campus Nav is an indoor navigation system designed for college campuses.
+            It helps students and administrators easily find locations and manage
+            campus activities efficiently.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🧭 Indoor Navigation</h3>
+        <p>
+            Provides guidance inside campus buildings to locate classrooms,
+            laboratories, departments, and event halls.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🏛 Event Hall Booking</h3>
+        <p>
+            Enables users to request event hall bookings and allows administrators
+            to approve and manage bookings.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>💰 Budget Management</h3>
+        <p>
+            Helps administrators allocate and track budgets in a structured manner.
+        </p>
+    </div>
+</div>
+
+<script>
+// TEMP role simulation (later backend / session la varum)
+const role = localStorage.getItem("role") || "student";
+
+document.getElementById("roleTitle").innerText =
+    role === "admin" ? "⚙ Admin" : "🎓 Student";
+
+function goDashboard() {
+    if (role === "admin") {
+        window.location.href = "admin-dashboard.html";
+    } else {
+        window.location.href = "student-dashboard.html";
+    }
+}
+
+function goAbout() {
+    window.location.href = "about.html";
+}
+
+function logout() {
+    localStorage.clear();
+    alert("Logged out");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

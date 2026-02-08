@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Budget</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f4f6f9;
+  display:flex
+}
+
+.sidebar{
+  width:220px;
+  background:#1e3c72;
+  color:#fff;
+  padding:20px;
+  height:100vh;
+  position: fixed;
+}
+
+.sidebar a{ 
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  padding:10px
+}
+
+.sidebar a.active{
+    background:blue;
+}
+
+.main{
+  flex:1;
+  padding:30px;
+   margin-left:240px;
+    width:calc(100% - 240px);
+}
+/* CONTENT */
+.content{
+    padding:30px;
+}
+.form-box{
+    background:white;
+    padding:30px;
+    max-width:500px;
+    margin:auto;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+.form-box h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+.form-box input,
+.form-box select,
+.form-box textarea{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+.form-box textarea{
+    resize:none;
+    height:80px;
+}
+.form-box button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+}
+.form-box button:hover{
+    background:#1d4ed8;
+}
+
+
+input,textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px
+}
+button{
+  padding:10px;
+  background:#1e3c72;
+  color:#fff;border:none
+  }
+
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h3>🎓 Student</h3>
+ <a href="student-index.html">Dashboard</a>
+ <a href="student-about.html">About</a>
+ <a href="student-navigation.html">Navigation</a>
+ <a href="student-booking.html">Booking</a>
+ <a href="student-budget.html" class="active">Budget</a>
+ <a href="student status.html">Status</a>
+ <a href="login.html">Logout</a>
+</div>
+
+<div class="main">
+  <div class="form-box">
+<h2>💰 Budget Request</h2>
+
+<form id="budgetForm">
+<input id="student_name" placeholder="Student Name" required>
+<input id="event_name" placeholder="Event Name" required>
+<textarea id="budget_items" placeholder="Budget Items" required></textarea>
+<input id="total_amount" type="number" placeholder="Total Amount" required>
+<button type="submit">Submit</button>
+</form>
+</div>
+</div>
+<script>
+document.getElementById("budgetForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const student_name = document.getElementById("student_name").value;
+  const event_name = document.getElementById("event_name").value;
+  const budget_items = document.getElementById("budget_items").value;
+  const total_amount = document.getElementById("total_amount").value;
+
+  if(!student_name || !event_name || !budget_items || !total_amount){
+    alert("All fields required");
+    return;
+  }
+
+  // ⭐ VERY IMPORTANT
+  localStorage.setItem("student_name", student_name);
+
+  fetch("http://localhost:5000/api/budgets/add",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({
+      student_name,
+      event_name,
+      budget_items,
+      total_amount
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message);
+    document.getElementById("budgetForm").reset();
+  })
+  .catch(err => {
+    console.error(err);
+    alert("Server error");
+  });
+});
+</script>
+
+</body>
+</html>

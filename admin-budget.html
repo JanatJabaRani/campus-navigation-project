@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Budget</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f4f6f9;
+  display:flex;
+}
+
+.sidebar{
+   width:220px;
+   background: #222;
+   color:#fff;
+   padding:20px;
+   height:100vh;
+  }
+
+.sidebar a{
+  color:#fff;
+  display:block;
+  padding:10px;
+  text-decoration:none;
+}
+
+.sidebar a.active{
+    background: #444;
+}
+.main{
+  flex:1;
+  padding:30px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+}
+
+th,td{
+  border:1px solid #ccc;
+  padding:10px;
+  text-align:center;
+}
+
+th{
+  background:#1e3c72;
+  color:#fff;
+}
+.approve{
+  background:green;
+  color:#fff;
+}
+.reject{
+  background:red;
+  color:#fff;
+  }
+  
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h3>👨‍💼 Admin</h3>
+  <a href="admin-index.html">Dashboard</a>
+  <a href="admin-about.html">About</a>
+  <a href="admin-navigation.html">Navigation</a>
+  <a href="admin-booking.html">Booking Requests</a>
+  <a href="admin-budget.html"class="active">Budget</a>
+  <a href="login.html">Logout</a>
+</div>
+
+<div class="main">
+<h2>📊 Budget Requests</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th><th>Event</th><th>Items</th><th>Amount</th><th>Action</th><th>Status</th>
+</tr>
+</thead>
+<tbody id="data"></tbody>
+</table>
+</div>
+
+<script>
+function load(){
+fetch("http://localhost:5000/api/budgets/all")
+.then(res=>res.json())
+.then(data=>{
+let rows="";
+data.forEach(b=>{
+rows+=`
+<tr>
+<td>${b.student_name}</td>
+<td>${b.event_name}</td>
+<td>${b.budget_items}</td>
+<td>${b.total_amount}</td>
+<td>
+<button class="approve" onclick="update(${b.id},'Approved')">Approve</button>
+<button class="reject" onclick="update(${b.id},'Rejected')">Reject</button>
+</td>
+<td>${b.status}</td>
+</tr>`;
+});
+dataDiv.innerHTML=rows;
+});
+}
+
+function update(id,status){
+fetch("http://localhost:5000/api/budgets/status",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({id,status})
+}).then(()=>load());
+}
+
+const dataDiv = document.getElementById("data");
+load();
+</script>
+
+</body>
+</html>

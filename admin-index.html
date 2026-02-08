@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Campus Nav</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background: #eef1f5;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 230px;
+    background: #222;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.sidebar a:hover {
+    background: #444;
+}
+
+.sidebar a.active{
+    background: #444;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+.header {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>⚙ Admin</h2>
+    <a href="admin-index.html" class="active">Dashboard</a>
+    <a href="admin-about.html">About</a>
+    <a href="admin-navigation.html">Navigation</a>
+    <a href="admin-booking.html">Manage Bookings</a>
+    <a href="admin-budget.html">Manage Budget</a>
+    <a href="login.html">Logout</a>
+</div>
+
+<div class="main">
+    <div class="header">Welcome Admin 👋</div>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>👥 Users</h3>
+            <p>Manage students & staff.</p>
+        </div>
+
+        <div class="card">
+            <h3>📅 Bookings</h3>
+            <p>Approve event hall bookings.</p>
+        </div>
+
+        <div class="card">
+            <h3>💼 Budget</h3>
+            <p>Allocate & track budget.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

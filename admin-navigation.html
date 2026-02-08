@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Navigation</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    background: #eef1f5;
+}
+
+.sidebar {
+    width: 230px;
+    background: #222;
+    color: white;
+    padding: 20px;
+    height: 100vh;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.sidebar a:hover {
+    background: #444;
+}
+.sidebar a.active{
+    background: #444;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>⚙ Admin</h2>
+    <a href="admin-index.html">Dashboard</a>
+    <a href="admin-about.html">About</a>
+    <a href="admin-navigation.html" class="active">Navigation</a>
+    <a href="admin-booking.html">Booking</a>
+    <a href="admin-budget.html">Budget</a>
+    <a href="login.html">Logout</a>
+</div>
+
+<div class="main">
+    <h1>🧭 Manage Navigation</h1>
+
+    <div class="card">
+        <h3>Add New Location</h3>
+        <input type="text" id="location" placeholder="Location name">
+        <br><br>
+        <input type="text" id="path" placeholder="Path (ex: Gate → Block A → Lab)">
+        <br><br>
+        <button onclick="addLocation()">Add</button>
+
+        <p id="msg"></p>
+    </div>
+</div>
+<script>
+function addLocation() {
+  const loc = document.getElementById("location").value;
+  const path = document.getElementById("path").value;
+
+  fetch("http://localhost:5000/api/navigation/add", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      location_name: loc,
+      path_details: path
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("msg").innerText = data.message;
+  });
+}
+</script>
+
+
+</body>
+</html>
